@@ -2,7 +2,7 @@
 
 <img src="data/icon.svg" alt="" width="96">
 
-# Vitro Notepad
+# Waldrich Notepad
 
 **Text that is never lost, in dark and light glass, for KDE Plasma 6.**
 
@@ -15,7 +15,7 @@
 
 </div>
 
-Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Vitro Images](https://github.com/jvwaldrich0/vitro-images) and [Vitro Monitor](https://github.com/jvwaldrich0/vitro-monitor). It works with any Plasma theme, and follows your colors and accent.
+Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Waldrich Images](https://github.com/jvwaldrich0/waldrich-images) and [Waldrich Monitor](https://github.com/jvwaldrich0/waldrich-monitor). It works with any Plasma theme, and follows your colors and accent.
 
 - **Nothing to lose**: what you write is kept while you write it. Close the window, end the session or cut the power, and it is there at the next start, saved or not.
 - **The same bytes**: encoding, byte order mark, line endings (mixed ones too), a last line without an end, and bytes that aren't text at all are saved as they were.
@@ -31,7 +31,7 @@ Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro), [Vitro Images
 
 Measured against gedit 51.1, one after the other in the same virtual screen, from the start of the program to the text on the screen:
 
-| | Vitro Notepad | gedit |
+| | Waldrich Notepad | gedit |
 |---|---|---|
 | Start, small file | 0.13 s | 0.17 s |
 | Start, 24 MB of text | 0.13 s | 0.47 s |
@@ -49,14 +49,14 @@ Animations and scrolling run at 59 to 64 frames per second with software renderi
 
 ## Good to know
 
-- **What isn't saved is kept** in `~/.local/state/vitro-notepad`, readable only by you, half a second after each change. A crash can take what was written in that half second. With very large files it takes longer, up to 30 seconds.
+- **What isn't saved is kept** in `~/.local/state/waldrich-notepad`, readable only by you, half a second after each change. A crash can take what was written in that half second. With very large files it takes longer, up to 30 seconds.
 - **Closing the window asks nothing**, because nothing is lost. Closing a tab with text that isn't saved asks.
 - **A file is replaced in one step**: if the disk is full or something fails, the old one is whole. Links, permissions, owner and extended attributes stay. Where a file can't be replaced (it has more than one name, or its folder is closed to you), it is written in place, after your text and the old content are safe.
 - **Bytes that aren't text** in the file's encoding are shown as `�` and saved as they were. A binary file is shown and locked; "Edit anyway" unlocks it.
 - **Windows don't mix**: starting it again opens a tab in the window that runs. `--new-window` makes another, and each keeps its own texts.
 - A line longer than 8000 letters is shown in pieces of that size. The file isn't changed.
 - Code has color up to 8 million letters.
-- From a terminal: `vitro-notepad +12 file` goes to line 12, and `date | vitro-notepad --note` keeps a note without opening a window.
+- From a terminal: `waldrich-notepad +12 file` goes to line 12, and `date | waldrich-notepad --note` keeps a note without opening a window.
 
 ### Dynamic Island
 
@@ -72,15 +72,15 @@ You need Qt 6.9 or later, KWindowSystem 6, KSyntaxHighlighting 6, CMake and a C+
 
 ```sh
 sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem syntax-highlighting
-git clone https://github.com/jvwaldrich0/vitro-notepad
-cd vitro-notepad
+git clone https://github.com/jvwaldrich0/waldrich-notepad
+cd waldrich-notepad
 ./install.sh
 ```
 
 It installs for your user only, in `~/.local`. **Your default text editor stays as it is.** So that this is true even where no default was ever chosen, the app doesn't announce itself for text files: open them from its window, by dragging, or with "Open with" and "Other application" in Dolphin. To make it the default for plain text:
 
 ```sh
-xdg-mime default io.github.jvwaldrich0.VitroNotepad.desktop text/plain
+xdg-mime default lu.waldrich.Notepad.desktop text/plain
 ```
 
 `./install.sh --remove` takes it out, and leaves the preferences and the texts that weren't saved.

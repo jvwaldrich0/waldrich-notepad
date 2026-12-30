@@ -15,11 +15,11 @@
 
 using namespace Qt::StringLiterals;
 
-static constexpr auto Magic = "vitro-notepad 1\n"_L1;
+static constexpr auto Magic = "waldrich-notepad 1\n"_L1;
 
 QString Vault::place()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + "/vitro-notepad/unsaved"_L1;
+    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + "/waldrich-notepad/unsaved"_L1;
 }
 
 Vault::Vault(const QString &folder)

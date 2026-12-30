@@ -71,7 +71,7 @@ static bool running()
     return bus.isConnected() && bus.interface()->isServiceRegistered(Service);
 }
 
-// vitro-notepad --note: keeps what comes in as a new note, without a window.
+// waldrich-notepad --note: keeps what comes in as a new note, without a window.
 static int takeNote(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
@@ -98,15 +98,15 @@ int main(int argc, char *argv[])
 
     const QString token = qEnvironmentVariable("XDG_ACTIVATION_TOKEN", qEnvironmentVariable("DESKTOP_STARTUP_ID"));
     QApplication app(argc, argv); // the file dialog of KDE is only for programs with widgets
-    app.setOrganizationName(u"vitro-notepad"_s);
-    app.setApplicationName(u"vitro-notepad"_s);
+    app.setOrganizationName(u"waldrich-notepad"_s);
+    app.setApplicationName(u"waldrich-notepad"_s);
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     app.setDesktopFileName(QStringLiteral(APP_ID));
-    app.setApplicationDisplayName(u"Vitro Notepad"_s);
+    app.setApplicationDisplayName(u"Notepad"_s);
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral(APP_ID), QIcon(u":/icon.svg"_s)));
 
     QTranslator translator;
-    if (translator.load(QLocale(), u"vitro-notepad"_s, u"_"_s, u":/i18n"_s))
+    if (translator.load(QLocale(), u"waldrich-notepad"_s, u"_"_s, u":/i18n"_s))
         app.installTranslator(&translator);
 
     QCommandLineParser parser;
@@ -166,7 +166,7 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine engine;
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
     engine.setInitialProperties({{u"pad"_s, QVariant::fromValue(&pad)}});
-    engine.loadFromModule("VitroNotepad", "Main");
+    engine.loadFromModule("WaldrichNotepad", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
     remote.window = qobject_cast<QWindow *>(engine.rootObjects().first());
