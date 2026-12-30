@@ -201,7 +201,7 @@ Disk::Saved Disk::save(const QString &path, const Text &text, const Format &form
         QByteArray temporary;
         Fd fd;
         for (int i = 0; i < 100 && fd.n < 0; ++i) {
-            temporary = folder + "/.vitro-" + QByteArray::number(QRandomGenerator::system()->generate64(), 36);
+            temporary = folder + "/.waldrich-" + QByteArray::number(QRandomGenerator::system()->generate64(), 36);
             fd.n = ::open(temporary.constData(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, there ? 0600 : 0666);
             error = errno;
             if (fd.n < 0 && error != EEXIST)

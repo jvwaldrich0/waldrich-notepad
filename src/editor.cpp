@@ -736,7 +736,7 @@ QString Editor::selectedText(int most) const // one line of it
     return s.contains(u'\n') || s.contains(u'\r') ? QString() : s;
 }
 
-static constexpr auto Raw = "application/x-vitro-notepad-utf16"_L1;
+static constexpr auto Raw = "application/x-waldrich-notepad-utf16"_L1;
 
 // Bytes that aren't valid would be lost in the usual kind of text, so they go along in one of our own.
 static QMimeData *wrapped(const QString &s)

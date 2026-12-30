@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 cmake_minimum_required(VERSION 3.24)
-project(vitro-notepad VERSION 0.1.0 LANGUAGES CXX)
+project(waldrich-notepad VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(APP_ID io.github.jvwaldrich0.VitroNotepad)
+set(APP_ID lu.waldrich.Notepad)
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
 endif()
@@ -22,16 +22,16 @@ set(CORE src/text.h src/text.cpp src/codec.h src/codec.cpp src/disk.h src/disk.c
     src/document.h src/document.cpp src/notepad.h src/notepad.cpp src/colors.h src/colors.cpp src/editor.h src/editor.cpp src/access.h src/access.cpp)
 set(LIBS Qt6::Quick Qt6::Svg Qt6::DBus KF6::WindowSystem KF6::SyntaxHighlighting)
 
-qt_add_executable(vitro-notepad src/main.cpp)
-qt_add_qml_module(vitro-notepad URI VitroNotepad
+qt_add_executable(waldrich-notepad src/main.cpp)
+qt_add_qml_module(waldrich-notepad URI WaldrichNotepad
     SOURCES ${CORE} src/frame.h src/frame.cpp src/mark.h src/mark.cpp
     QML_FILES ${QML_FILES})
-target_include_directories(vitro-notepad PRIVATE src)
-target_compile_definitions(vitro-notepad PRIVATE APP_ID="${APP_ID}" APP_VERSION="${PROJECT_VERSION}")
-target_compile_options(vitro-notepad PRIVATE -Wall -Wextra)
-target_link_libraries(vitro-notepad PRIVATE ${LIBS} Qt6::Widgets)
-qt_add_resources(vitro-notepad "icon" PREFIX "/" BASE data FILES data/icon.svg)
-qt_add_translations(TARGETS vitro-notepad TS_FILES i18n/vitro-notepad_pt.ts i18n/vitro-notepad_es.ts RESOURCE_PREFIX /i18n)
+target_include_directories(waldrich-notepad PRIVATE src)
+target_compile_definitions(waldrich-notepad PRIVATE APP_ID="${APP_ID}" APP_VERSION="${PROJECT_VERSION}")
+target_compile_options(waldrich-notepad PRIVATE -Wall -Wextra)
+target_link_libraries(waldrich-notepad PRIVATE ${LIBS} Qt6::Widgets)
+qt_add_resources(waldrich-notepad "icon" PREFIX "/" BASE data FILES data/icon.svg)
+qt_add_translations(TARGETS waldrich-notepad TS_FILES i18n/waldrich-notepad_pt.ts i18n/waldrich-notepad_es.ts RESOURCE_PREFIX /i18n)
 
 if(TARGET Qt6::Test)
     enable_testing()
@@ -43,7 +43,7 @@ if(TARGET Qt6::Test)
     set_tests_properties(notepad PROPERTIES TIMEOUT 180 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endif()
 
-configure_file(data/vitro-notepad.desktop.in ${APP_ID}.desktop @ONLY)
-install(TARGETS vitro-notepad)
+configure_file(data/waldrich-notepad.desktop.in ${APP_ID}.desktop @ONLY)
+install(TARGETS waldrich-notepad)
 install(FILES ${CMAKE_BINARY_DIR}/${APP_ID}.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(FILES data/icon.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps RENAME ${APP_ID}.svg)

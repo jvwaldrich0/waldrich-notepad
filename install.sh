@@ -5,7 +5,7 @@
 # usage: install.sh [--remove]
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); build=$here/build
-prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=io.github.jvwaldrich0.VitroNotepad
+prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=lu.waldrich.Notepad
 desktop=$data/applications/$id.desktop; icon=$data/icons/hicolor/scalable/apps/$id.svg
 
 refresh() { # the menu and the icons, where these tools exist
@@ -14,17 +14,17 @@ refresh() { # the menu and the icons, where these tools exist
 }
 
 if [[ ${1:-} == --remove ]]; then
-    rm -f "$prefix/bin/vitro-notepad" "$desktop" "$icon"
+    rm -f "$prefix/bin/waldrich-notepad" "$desktop" "$icon"
     refresh
-    echo "Removed. The preferences are still in ${XDG_CONFIG_HOME:-$HOME/.config}/vitro-notepad, and texts that were not saved in ${XDG_STATE_HOME:-$HOME/.local/state}/vitro-notepad."
+    echo "Removed. The preferences are still in ${XDG_CONFIG_HOME:-$HOME/.config}/waldrich-notepad, and texts that were not saved in ${XDG_STATE_HOME:-$HOME/.local/state}/waldrich-notepad."
     exit
 fi
 
 cmake -S "$here" -B "$build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$prefix" > /dev/null
-cmake --build "$build" -j"${JOBS:-$(nproc)}" --target vitro-notepad > /dev/null
+cmake --build "$build" -j"${JOBS:-$(nproc)}" --target waldrich-notepad > /dev/null
 # install replaces the file instead of writing into it, so an open window goes on
-install -Dm755 "$build/vitro-notepad" "$prefix/bin/vitro-notepad"
+install -Dm755 "$build/waldrich-notepad" "$prefix/bin/waldrich-notepad"
 install -Dm644 "$build/$id.desktop" "$desktop"
 install -Dm644 "$here/data/icon.svg" "$icon"
 refresh
-echo "Installed. It is in the applications menu as Vitro Notepad."
+echo "Installed. It is in the applications menu as Notepad."

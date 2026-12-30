@@ -23,7 +23,7 @@ Window {
 
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
-    title: nameOf(doc) + " — Vitro Notepad"
+    title: nameOf(doc) + " — Notepad"
     visible: true
     width: 960
     height: 680

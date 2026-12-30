@@ -396,7 +396,7 @@ private Q_SLOTS:
         // links in a circle
         QVERIFY(QFile::link(u"b"_s, dir + "/a"_L1) && QFile::link(u"a"_s, dir + "/b"_L1));
         QVERIFY(Disk::save(dir + "/a"_L1, Text(u"x"_s), {}, {}, true).result != Disk::Done);
-        QVERIFY(QDir(dir).entryList({u".vitro-*"_s}, QDir::Files | QDir::Hidden).isEmpty());
+        QVERIFY(QDir(dir).entryList({u".waldrich-*"_s}, QDir::Files | QDir::Hidden).isEmpty());
     }
 
     void otherNamesOfTheFile() // a hard link still is the same file
@@ -1223,8 +1223,8 @@ int main(int argc, char *argv[])
     for (const char *name : {"XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME", "XDG_CACHE_HOME"})
         qputenv(name, home.path().toUtf8());
     QGuiApplication app(argc, argv);
-    app.setOrganizationName(u"vitro-notepad-test"_s);
-    app.setApplicationName(u"vitro-notepad-test"_s);
+    app.setOrganizationName(u"waldrich-notepad-test"_s);
+    app.setApplicationName(u"waldrich-notepad-test"_s);
     TestNotepad test;
     return QTest::qExec(&test, argc, argv);
 }
