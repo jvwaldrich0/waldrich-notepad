@@ -25,7 +25,7 @@ using namespace Qt::StringLiterals;
 
 static const QString Service = QStringLiteral(APP_ID), Path = u"/Notepad"_s, Interface = QStringLiteral(APP_ID);
 
-// What other starts of the app, and the Dynamic Island, ask of the one that runs.
+// What other starts of the app, and the Waldrich Island, ask of the one that runs.
 class Remote : public QObject
 {
     Q_OBJECT

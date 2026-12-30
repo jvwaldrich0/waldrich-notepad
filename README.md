@@ -58,9 +58,9 @@ Animations and scrolling run at 59 to 64 frames per second with software renderi
 - Code has color up to 8 million letters.
 - From a terminal: `waldrich-notepad +12 file` goes to line 12, and `date | waldrich-notepad --note` keeps a note without opening a window.
 
-### Dynamic Island
+### Waldrich Island
 
-[Dynamic Island](https://github.com/jvwaldrich0/dynamic-island) takes a quick note, in its panel or beside it, and opens it here. Both work on the same file, so what you save here is there too. That is in [a pull request](https://github.com/jvwaldrich0/dynamic-island/pull/52), not in a release yet.
+[Waldrich Island](https://github.com/jvwaldrich0/waldrich-island) takes a quick note, in its panel or beside it, and opens it here. Both work on the same file, so what you save here is there too. That is in [a pull request](https://github.com/jvwaldrich0/waldrich-island/pull/52), not in a release yet.
 
 ## Not here
 
