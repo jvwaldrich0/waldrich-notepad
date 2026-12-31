@@ -5,6 +5,7 @@
 #include <QCoreApplication>
 #include <QDBusConnection>
 #include <QDBusMessage>
+#include <QDateTime>
 #include <QDir>
 #include <QFileInfo>
 #include <QGuiApplication>
@@ -20,7 +21,7 @@ Notepad::Notepad(const QString &vault, QObject *parent)
     : QAbstractListModel(parent)
     , m_vault(vault)
 {
-    m_recent = QSettings().value("recent"_L1).toStringList();
+    readRecent();
     m_check.setSingleShot(true);
     m_check.setInterval(150);
     connect(&m_check, &QTimer::timeout, this, &Notepad::checkFiles);
@@ -67,8 +68,9 @@ Document *Notepad::make()
     connect(doc, &Document::failed, this, [this, doc](const QString &what, const QString &why, double at) { Q_EMIT failed(doc, what, why, at); });
     connect(doc, &Document::unopened, this, [this, doc](const QString &what, const QString &why) {
         const QString name = doc->title();
+        readRecent();
         m_recent.removeAll(doc->path());
-        Q_EMIT recentChanged();
+        keepRecent();
         take(m_docs.indexOf(doc));
         Q_EMIT unopened(name, what, why);
     });
@@ -223,18 +225,56 @@ void Notepad::reopen()
 
 void Notepad::remember(const QString &path)
 {
+    if (!remembers())
+        return;
+    readRecent();
     m_recent.removeAll(path);
     m_recent.prepend(path);
     m_recent = m_recent.first(qMin<qsizetype>(12, m_recent.size()));
-    QSettings().setValue("recent"_L1, m_recent);
+    m_times.insert(path, QDateTime::currentSecsSinceEpoch());
+    keepRecent();
+}
+
+// Before each change: another window may have added to them, or forgotten them.
+void Notepad::readRecent()
+{
+    const QSettings settings;
+    m_recent = settings.value("recent"_L1).toStringList();
+    const QStringList times = settings.value("recentTimes"_L1).toStringList();
+    for (int i = 0; i < m_recent.size(); ++i)
+        m_times.insert(m_recent[i], times.value(i).toLongLong());
+}
+
+void Notepad::keepRecent()
+{
+    QStringList times;
+    for (const QString &path : std::as_const(m_recent))
+        times << QString::number(m_times.value(path));
+    QSettings settings;
+    settings.setValue("recent"_L1, m_recent);
+    settings.setValue("recentTimes"_L1, times);
     Q_EMIT recentChanged();
 }
 
 void Notepad::forgetRecent()
 {
     m_recent.clear();
-    QSettings().remove("recent"_L1);
+    m_times.clear();
+    QSettings settings;
+    settings.remove("recent"_L1);
+    settings.remove("recentTimes"_L1);
     Q_EMIT recentChanged();
+}
+
+bool Notepad::remembers() const
+{
+    return QSettings().value("remember"_L1, true).toBool();
+}
+
+void Notepad::setRemembers(bool on)
+{
+    QSettings().setValue("remember"_L1, on);
+    on ? Q_EMIT recentChanged() : forgetRecent();
 }
 
 void Notepad::newWindow() const

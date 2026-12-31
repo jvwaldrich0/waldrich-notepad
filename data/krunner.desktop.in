@@ -1,0 +1,16 @@
+# The recent files in the search of the desktop: https://github.com/jvwaldrich0/waldrich/blob/main/docs/protocol.md
+[Desktop Entry]
+Type=Service
+Name=Notepad
+Comment=The recent files of Notepad, by name
+Comment[es]=Los archivos recientes de Notepad, por nombre
+Comment[pt]=Os arquivos recentes do Notepad, por nome
+Icon=@APP_ID@
+X-KDE-PluginInfo-Name=@APP_ID@
+X-KDE-PluginInfo-EnabledByDefault=true
+X-Plasma-API=DBus
+X-Plasma-DBusRunner-Service=@APP_ID@.Search
+X-Plasma-DBusRunner-Path=/runner
+X-Plasma-Request-Actions-Once=true
+X-Plasma-Runner-Min-Letter-Count=2
+X-Waldrich-Recent=true

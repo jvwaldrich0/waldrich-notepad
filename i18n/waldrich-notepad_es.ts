@@ -637,6 +637,11 @@
         <translation>La tecla Tab escribe espacios</translation>
     </message>
     <message>
+        <location filename="../qml/PreferencesSheet.qml" line="23"/>
+        <source>Remember recent files</source>
+        <translation>Recordar los archivos recientes</translation>
+    </message>
+    <message>
         <location filename="../qml/PreferencesSheet.qml" line="24"/>
         <source>Width of a tab</source>
         <translation>Ancho de la tabulación</translation>

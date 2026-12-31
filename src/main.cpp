@@ -2,6 +2,7 @@
 #include "access.h"
 #include "editor.h"
 #include "notepad.h"
+#include "recent.h"
 
 #include <KWindowSystem>
 #include <QApplication>
@@ -89,12 +90,24 @@ static int takeNote(int argc, char **argv)
     return Notepad::leaveNote(text) ? 0 : 1;
 }
 
+// waldrich-notepad --service: answers the search of the desktop, without a window. The bus starts it.
+static int serve(int argc, char **argv)
+{
+    QCoreApplication app(argc, argv);
+    app.setOrganizationName(u"waldrich-notepad"_s);
+    app.setApplicationName(u"waldrich-notepad"_s);
+    RecentFiles files;
+    return Answers(&files, QStringLiteral(APP_ID)).serve(Service + u".Search"_s);
+}
+
 static int s_signal[2];
 
 int main(int argc, char *argv[])
 {
     if (argc == 2 && !qstrcmp(argv[1], "--note"))
         return takeNote(argc, argv);
+    if (argc == 2 && !qstrcmp(argv[1], "--service"))
+        return serve(argc, argv);
 
     const QString token = qEnvironmentVariable("XDG_ACTIVATION_TOKEN", qEnvironmentVariable("DESKTOP_STARTUP_ID"));
     QApplication app(argc, argv); // the file dialog of KDE is only for programs with widgets

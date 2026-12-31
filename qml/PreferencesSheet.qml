@@ -20,6 +20,7 @@ Sheet {
     Choice { text: qsTr("Line numbers"); Toggle { label: parent.parent.text; on: sheet.app.numbers; onToggled: on => sheet.app.numbers = on } }
     Choice { text: qsTr("Colors for code"); Toggle { label: parent.parent.text; on: sheet.app.colored; onToggled: on => sheet.app.colored = on } }
     Choice { text: qsTr("The Tab key writes spaces"); Toggle { label: parent.parent.text; on: sheet.app.spaces; onToggled: on => sheet.app.spaces = on } }
+    Choice { text: qsTr("Remember recent files"); Toggle { label: parent.parent.text; on: sheet.app.pad.remembers; onToggled: on => sheet.app.pad.remembers = on } }
     Choice {
         text: qsTr("Width of a tab")
         Repeater {
