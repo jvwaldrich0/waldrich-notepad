@@ -12,7 +12,7 @@ Sheet {
     property bool otherHarmful: false
     property var done: null
     property var otherwise: null
-    cardWidth: 440
+    cardWidth: Theme.px(440)
     light: true
     glyph: "warning"
     tint: Theme.warning
@@ -37,7 +37,7 @@ Sheet {
         lineHeight: 1.12
         textFormat: Text.PlainText
         color: Theme.text
-        font.pixelSize: 13
+        font.pixelSize: Theme.px(13)
     }
     Words { text: sheet.text }
     Words { text: sheet.warning; color: Theme.warning }

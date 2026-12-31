@@ -35,30 +35,30 @@ Item {
         border.color: Qt.alpha(tint, 0.35)
         Accessible.role: Accessible.AlertMessage
         Accessible.name: bar.now.text ?? ""
-        Glyph { id: sign; x: 12; y: 7 + 6; size: 16; name: bar.now.glyph ?? ""; color: card.tint }
+        Glyph { id: sign; x: 12; y: 7 + (Theme.px(28) - height) / 2; size: Theme.px(16); name: bar.now.glyph ?? ""; color: card.tint }
         Flow {
             id: flow
-            x: 36
+            x: 20 + Theme.px(16)
             y: 7
             width: parent.width - x - 8
             spacing: 6
             Text {
                 // beside the buttons when there is room, else above them
                 readonly property real rest: flow.width - buttons.width - 6
-                width: rest > 220 ? rest : flow.width
-                height: Math.max(28, implicitHeight)
+                width: rest > Theme.px(220) ? rest : flow.width
+                height: Math.max(Theme.px(28), implicitHeight)
                 verticalAlignment: Text.AlignVCenter
                 wrapMode: Text.Wrap
                 text: bar.now.text ?? ""
                 textFormat: Text.PlainText
                 color: Theme.text
-                font.pixelSize: 13
+                font.pixelSize: Theme.px(13)
             }
             Row {
                 id: buttons
                 spacing: 6
-                PillButton { visible: !!bar.now.no; implicitHeight: 28; text: bar.now.no ?? ""; onClicked: bar.now.not() }
-                PillButton { visible: !!bar.now.yes; implicitHeight: 28; text: bar.now.yes ?? ""; onClicked: bar.now.run() }
+                PillButton { visible: !!bar.now.no; implicitHeight: Theme.px(28); text: bar.now.no ?? ""; onClicked: bar.now.not() }
+                PillButton { visible: !!bar.now.yes; implicitHeight: Theme.px(28); text: bar.now.yes ?? ""; onClicked: bar.now.run() }
                 GlyphButton { visible: ["gone", "strange", "new", "binary"].includes(bar.what); glyph: "close"; label: qsTr("Close"); onClicked: bar.doc.dismissNotice() }
             }
         }
