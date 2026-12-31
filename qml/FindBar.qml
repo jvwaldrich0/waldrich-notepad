@@ -12,7 +12,7 @@ Item {
     property bool expression: false
     readonly property bool wrong: open && what.text !== "" && expression && !doc?.searching && !valid
     property bool valid: true
-    height: shown * (replacing ? 88 : 48)
+    height: shown * (replacing ? 20 + 2 * what.height : 14 + what.height)
     property real shown: open ? 1 : 0
     visible: shown > 0
     enabled: open
@@ -64,7 +64,7 @@ Item {
             TextBox {
                 id: what
                 width: parent.width - options.width - 4
-                implicitHeight: 34
+                implicitHeight: Theme.px(34)
                 radius: 10
                 hint: qsTr("Find")
                 atRight: false
@@ -77,10 +77,10 @@ Item {
                 input.Keys.onUpPressed: bar.step(-1)
                 Text {
                     id: count
-                    visible: what.text !== "" && bar.width > 420
+                    visible: what.text !== "" && bar.width > Theme.px(420)
                     anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                     color: bar.wrong || (!bar.doc?.searching && !bar.doc?.matches) ? Theme.danger : Theme.dim
-                    font { pixelSize: 11; features: ({ "tnum": 1 }) }
+                    font { pixelSize: Theme.px(11); features: ({ "tnum": 1 }) }
                     readonly property string total: (bar.doc?.matches ?? 0).toLocaleString(Qt.locale(), "f", 0)
                     text: bar.wrong ? qsTr("not an expression") : bar.doc?.searching ? "…" : !bar.doc?.matches ? qsTr("not found") : bar.doc.match ? qsTr("%1 of %2").arg(bar.doc.match.toLocaleString(Qt.locale(), "f", 0)).arg(total) : total
                     Accessible.role: Accessible.StaticText
@@ -103,7 +103,7 @@ Item {
             visible: bar.replacing
             width: parent.width
             spacing: 6
-            TextBox { id: with_; width: parent.width - one.width - all.width - 12; implicitHeight: 34; radius: 10; hint: qsTr("Replace with"); atRight: false; onAccepted: one.clicked() }
+            TextBox { id: with_; width: parent.width - one.width - all.width - 12; implicitHeight: Theme.px(34); radius: 10; hint: qsTr("Replace with"); atRight: false; onAccepted: one.clicked() }
             PillButton { id: one; anchors.verticalCenter: parent.verticalCenter; text: qsTr("Replace"); enabled: !!bar.doc?.matches; onClicked: bar.doc.replaceOne(with_.text) }
             PillButton { id: all; anchors.verticalCenter: parent.verticalCenter; text: qsTr("All"); enabled: !!bar.doc?.matches; onClicked: bar.doc.replaceAll(with_.text) }
         }

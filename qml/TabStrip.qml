@@ -5,8 +5,8 @@ import QtQuick
 ListView {
     id: strip
     required property var app
-    readonly property real each: Math.max(104, Math.min(210, (width - spacing * (count - 1)) / Math.max(1, count)))
-    readonly property real wanted: count * 210 + spacing * (count - 1)
+    readonly property real each: Math.max(Theme.px(104), Math.min(Theme.px(210), (width - spacing * (count - 1)) / Math.max(1, count)))
+    readonly property real wanted: count * Theme.px(210) + spacing * (count - 1)
     orientation: ListView.Horizontal
     spacing: 4
     clip: true
@@ -56,7 +56,7 @@ ListView {
             textFormat: Text.PlainText
             elide: Text.ElideRight
             color: tab.on ? Theme.text : Theme.dim
-            font.pixelSize: 13
+            font.pixelSize: Theme.px(13)
             font.italic: !tab.doc?.path
         }
         MouseArea {
@@ -83,8 +83,8 @@ ListView {
         Item {
             id: end
             anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
-            width: 20
-            height: 20
+            width: Theme.px(20)
+            height: Theme.px(20)
             Rectangle { // not saved
                 anchors.centerIn: parent
                 visible: (tab.doc?.modified ?? false) && !cross.containsMouse && !(area.containsMouse && tab.on)
@@ -93,8 +93,8 @@ ListView {
                 radius: 3.5
                 color: tab.on ? Theme.accent : Theme.dim
             }
-            Rectangle { anchors.fill: parent; radius: 10; color: Theme.hover; visible: cross.containsMouse }
-            Glyph { anchors.centerIn: parent; name: "close"; size: 13; color: cross.containsMouse ? Theme.text : Theme.dim; visible: cross.containsMouse || (area.containsMouse && tab.on) || (tab.on && !tab.doc?.modified) }
+            Rectangle { anchors.fill: parent; radius: width / 2; color: Theme.hover; visible: cross.containsMouse }
+            Glyph { anchors.centerIn: parent; name: "close"; size: Theme.px(13); color: cross.containsMouse ? Theme.text : Theme.dim; visible: cross.containsMouse || (area.containsMouse && tab.on) || (tab.on && !tab.doc?.modified) }
             MouseArea { id: cross; anchors.fill: parent; hoverEnabled: true; Accessible.role: Accessible.Button; Accessible.name: qsTr("Close"); onClicked: strip.app.closeTab(tab.index) }
         }
     }

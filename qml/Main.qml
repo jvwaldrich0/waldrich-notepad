@@ -27,8 +27,8 @@ Window {
     visible: true
     width: 960
     height: 680
-    minimumWidth: 380
-    minimumHeight: 320
+    minimumWidth: Math.max(380, Theme.px(380))
+    minimumHeight: Math.max(320, Math.min(Theme.px(320), Screen.desktopAvailableHeight * 0.9))
 
     Settings {
         property alias wrap: window.wrap
@@ -254,7 +254,7 @@ Window {
     Key { sequence: "Alt+Z"; onActivated: window.wrap = !window.wrap }
     Key { sequence: "Ctrl+,"; onActivated: preferences.open = true }
     Key { sequence: "F11"; onActivated: window.toFull(!window.full) }
-    Key { sequence: "F10"; onActivated: window.menu(Qt.point(window.width, 44)) }
+    Key { sequence: "F10"; onActivated: window.menu(Qt.point(window.width, 14 + tabs.height)) }
     Key { sequence: "Escape"; enabled: !window.sheetOpen && (find.open || window.full); onActivated: find.open ? find.hide() : window.toFull(false) }
 
     Rectangle {
@@ -278,13 +278,13 @@ Window {
         }
     }
 
-    WindowButtons { x: 18; y: 17.5; window: window; visible: !window.full }
+    WindowButtons { x: 18; y: 2.5 + tabs.height / 2; window: window; visible: !window.full }
     TabStrip {
         id: tabs
         app: window
         x: window.full ? 12 : 92
         y: 9
-        height: 30
+        height: Theme.px(30)
         width: Math.min(wanted, window.width - x - tools.width - 24)
     }
     GlyphButton { x: tabs.x + tabs.width + 4; y: 10; glyph: "add"; label: qsTr("New tab"); onClicked: window.pad.add() }
@@ -293,14 +293,14 @@ Window {
         // the button of a new tab is beside the tabs, and has its room here
         anchors { right: parent.right; rightMargin: 12 }
         y: 10
-        width: 28 + 28 + 2 + 32
+        width: 3 * more.width + 6
         layoutDirection: Qt.RightToLeft
         spacing: 2
-        GlyphButton { id: more; glyph: "more-horiz"; label: qsTr("More"); onClicked: window.menu(mapToItem(null, width - 240, height + 4)) }
+        GlyphButton { id: more; glyph: "more-horiz"; label: qsTr("More"); onClicked: window.menu(mapToItem(null, width - Theme.px(240), height + 4)) }
         GlyphButton { glyph: "search"; label: qsTr("Find"); active: find.open; onClicked: find.open ? find.hide() : find.show(false) }
     }
 
-    FindBar { id: find; app: window; y: 46; width: window.width }
+    FindBar { id: find; app: window; y: 16 + tabs.height; width: window.width }
     NoticeBar { id: notice; app: window; y: find.y + find.height; width: window.width }
 
     Rectangle {
@@ -361,7 +361,7 @@ Window {
             Behavior on opacity { NumberAnimation { duration: Theme.calm } }
             text: qsTr("One moment…")
             color: Theme.dim
-            font.pixelSize: 14
+            font.pixelSize: Theme.px(14)
             Timer { id: slow; property bool on: false; interval: 250; running: window.doc?.busy ?? false; onTriggered: on = true; onRunningChanged: if (running) on = false }
         }
         Bar { anchors { right: parent.right; top: parent.top; bottom: parent.bottom; margins: 2 } position: editor.position; part: editor.part; onAsked: at => editor.scrollTo(at) }
@@ -378,7 +378,7 @@ Window {
         Rectangle { anchors { fill: parent; margins: 8 } visible: drop.containsDrag; radius: 10; color: Qt.alpha(Theme.accent, 0.16); border { width: 2; color: Theme.accent } }
     }
 
-    Toast { id: note; z: 30; lift: 44 }
+    Toast { id: note; z: 30; lift: 14 + status.height }
     LineSheet { id: lineSheet; app: window }
     PreferencesSheet { id: preferences; app: window }
     AskSheet { id: ask; onDismissed: window.waiting = null }

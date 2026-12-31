@@ -9,7 +9,7 @@ Sheet {
     subtitle: qsTr("From 1 to %1").arg(lines.toLocaleString(Qt.locale(), "f", 0))
     glyph: "format-list-numbered"
     light: true
-    cardWidth: 340
+    cardWidth: Theme.px(340)
     first: box.input
     function show() {
         box.text = app.doc.line;

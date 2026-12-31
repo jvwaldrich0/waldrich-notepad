@@ -68,10 +68,10 @@ Printing, spell checking, plugins, a side panel with files, split view, more tha
 
 ## Install
 
-You need Qt 6.9 or later, KWindowSystem 6, KSyntaxHighlighting 6, CMake and a C++20 compiler. On Arch Linux:
+You need Qt 6.9 or later, KConfig and KWindowSystem 6, KSyntaxHighlighting 6, CMake and a C++20 compiler. On Arch Linux:
 
 ```sh
-sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kwindowsystem syntax-highlighting
+sudo pacman -S --needed base-devel git cmake qt6-declarative qt6-svg qt6-tools kconfig kwindowsystem syntax-highlighting
 git clone https://github.com/jvwaldrich0/waldrich-notepad
 cd waldrich-notepad
 ./install.sh
