@@ -56,6 +56,7 @@ Animations and scrolling run at 59 to 64 frames per second with software renderi
 - **Windows don't mix**: starting it again opens a tab in the window that runs. `--new-window` makes another, and each keeps its own texts.
 - A line longer than 8000 letters is shown in pieces of that size. The file isn't changed.
 - Code has color up to 8 million letters.
+- **Recent files are found in Plasma's search**, by name, and in what else follows the [protocol of Waldrich](https://github.com/jvwaldrich0/waldrich/blob/main/docs/protocol.md). The window doesn't have to be open: a process without one answers in about 0.03 s, takes 5 MB, and ends 10 seconds after the last question. It reads only the list, never the files. *Preferences → Remember recent files* turns the list off, and with it these results.
 - From a terminal: `waldrich-notepad +12 file` goes to line 12, and `date | waldrich-notepad --note` keeps a note without opening a window.
 
 ### Waldrich Island
@@ -116,7 +117,7 @@ Early, and developed on one machine: Arch Linux, Plasma 6.7, Qt 6.12.
 - The tests kill the app while it writes, fill the disk, close folders, change and delete the file from outside, and compare the bytes, in three locales.
 - Not tried: a file dragged onto the window, a real touchpad, a real power cut, a real graphics card, input methods for Chinese or Japanese, a screen reader, right-to-left text beyond simple lines, folders on the network.
 
-The interface is in English, Portuguese and Spanish; the languages are in `i18n/`. To run the tests: `cmake --build build --target tst_notepad && ctest --test-dir build`.
+The interface is in English, Portuguese and Spanish; the languages are in `i18n/`. To run the tests: `cmake --build build --target waldrich-notepad tst_notepad tst_look tst_answers && ctest --test-dir build`. `tst_answers` is there when KRunner is.
 
 ## License
 

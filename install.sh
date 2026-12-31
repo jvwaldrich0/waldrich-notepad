@@ -7,6 +7,7 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); build=$here/build
 prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=lu.waldrich.Notepad
 desktop=$data/applications/$id.desktop; icon=$data/icons/hicolor/scalable/apps/$id.svg
+bus=$data/dbus-1/services/$id.Search.service; search=$data/krunner/dbusplugins/$id.desktop
 
 refresh() { # the menu and the icons, where these tools exist
     { update-desktop-database -q "$data/applications" || true; kbuildsycoca6 || true; } > /dev/null 2>&1
@@ -14,7 +15,7 @@ refresh() { # the menu and the icons, where these tools exist
 }
 
 if [[ ${1:-} == --remove ]]; then
-    rm -f "$prefix/bin/waldrich-notepad" "$desktop" "$icon"
+    rm -f "$prefix/bin/waldrich-notepad" "$desktop" "$icon" "$bus" "$search"
     refresh
     echo "Removed. The preferences are still in ${XDG_CONFIG_HOME:-$HOME/.config}/waldrich-notepad, and texts that were not saved in ${XDG_STATE_HOME:-$HOME/.local/state}/waldrich-notepad."
     exit
@@ -26,5 +27,7 @@ cmake --build "$build" -j"${JOBS:-$(nproc)}" --target waldrich-notepad > /dev/nu
 install -Dm755 "$build/waldrich-notepad" "$prefix/bin/waldrich-notepad"
 install -Dm644 "$build/$id.desktop" "$desktop"
 install -Dm644 "$here/data/icon.svg" "$icon"
+install -Dm644 "$build/$id.Search.service" "$bus"
+install -Dm644 "$build/krunner/$id.desktop" "$search"
 refresh
 echo "Installed. It is in the applications menu as Notepad."

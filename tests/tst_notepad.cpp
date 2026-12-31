@@ -12,6 +12,7 @@
 #include <QProcess>
 #include <QQuickWindow>
 #include <QRandomGenerator>
+#include <QSettings>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
@@ -931,6 +932,32 @@ private Q_SLOTS:
 
     // ---- the window
 
+    void recentFiles()
+    {
+        QTemporaryDir dir;
+        const auto file = [&](const QString &name) {
+            QFile one(dir.filePath(name));
+            return one.open(QIODevice::WriteOnly) && one.write("x") == 1 ? one.fileName() : QString();
+        };
+        const auto times = [] { return QSettings().value("recentTimes"_L1).toStringList(); };
+        Notepad pad(dir.filePath(u"vault"_s));
+        pad.start({file(u"a"_s), file(u"b"_s)});
+        QCOMPARE(pad.recent().mid(0, 2), QStringList({dir.filePath(u"b"_s), dir.filePath(u"a"_s)}));
+        QCOMPARE(times().size(), pad.recent().size());
+        QVERIFY(times().first().toLongLong() > 0);
+        pad.setRemembers(false); // what was there is forgotten too
+        pad.openPath(file(u"c"_s));
+        QVERIFY(pad.recent().isEmpty() && times().isEmpty() && !QSettings().contains("recent"_L1));
+        pad.setRemembers(true);
+        Notepad other(dir.filePath(u"other"_s)); // another window
+        other.start({file(u"e"_s)});
+        pad.openPath(file(u"f"_s));
+        QCOMPARE(pad.recent(), QStringList({dir.filePath(u"f"_s), dir.filePath(u"e"_s)}));
+        pad.forgetRecent();
+        other.openPath(file(u"d"_s)); // and doesn't bring back what was forgotten
+        QCOMPARE(QSettings().value("recent"_L1).toStringList(), QStringList(dir.filePath(u"d"_s)));
+        QTRY_VERIFY(!pad.document()->busy() && !other.document()->busy());
+    }
     void keyboard()
     {
         Notepad pad(fresh());

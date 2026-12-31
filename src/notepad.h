@@ -20,6 +20,7 @@ class Notepad : public QAbstractListModel
     Q_PROPERTY(int count READ count NOTIFY countChanged)
     Q_PROPERTY(int unsaved READ unsaved NOTIFY unsavedChanged)
     Q_PROPERTY(QStringList recent READ recent NOTIFY recentChanged)
+    Q_PROPERTY(bool remembers READ remembers WRITE setRemembers NOTIFY recentChanged) // the recent files, which the search of the desktop finds too
     Q_PROPERTY(QString unprotected READ unprotected NOTIFY unprotectedChanged) // why unsaved text can't be kept
     Q_PROPERTY(bool canReopen READ canReopen NOTIFY countChanged)
 
@@ -39,6 +40,8 @@ public:
     int count() const { return m_docs.size(); }
     int unsaved() const;
     QStringList recent() const { return m_recent; }
+    bool remembers() const;
+    void setRemembers(bool on);
     QString unprotected() const { return m_unprotected; }
     bool canReopen() const { return !m_closed.isEmpty(); }
 
@@ -82,11 +85,14 @@ private:
     void take(int i);
     void order();
     void remember(const QString &path);
+    void readRecent();
+    void keepRecent();
 
     Vault m_vault;
     QList<Document *> m_docs;
     int m_current = -1;
     QStringList m_recent, m_closed;
+    QHash<QString, qint64> m_times; // of the recent ones
     QString m_unprotected;
     QFileSystemWatcher m_watcher;
     QTimer m_check;
